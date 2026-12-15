@@ -468,13 +468,17 @@
   $('test-speaker').addEventListener('click', () => runDeviceTest('speaker'));
   $('device-stop').addEventListener('click', stop);
   $('stop').addEventListener('click', stop);
-  $('help-toggle').addEventListener('click', () => { if (busy) stop(); $('help-dialog').showModal(); });
+  function openHelp(dialog) {
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  $('help-toggle').addEventListener('click', () => { if (busy) stop(); openHelp($('help-dialog')); });
   $('help-close').addEventListener('click', () => { $('help-dialog').close(); });
   $('help-dialog').addEventListener('close', () => { $('help-toggle').focus(); });
   for (const id of ['timing', 'repeat', 'gain']) {
     $(`${id}-help`).addEventListener('click', () => {
       if (busy) stop();
-      $(`${id}-dialog`).showModal();
+      openHelp($(`${id}-dialog`));
     });
     $(`${id}-help-close`).addEventListener('click', () => { $(`${id}-dialog`).close(); });
     $(`${id}-dialog`).addEventListener('close', () => { $(`${id}-help`).focus(); });
