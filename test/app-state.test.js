@@ -279,3 +279,17 @@ test('A11y: repeated receive progress never rewrites live regions and the result
   view.changeRole('receive');
   assert.equal(view.nodes['live-announcement'].textContent, '');
 });
+
+test('Reopening each help dialog returns to its heading', () => {
+  const { nodes } = app(async () => {});
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  for (const key of ['help', 'gain', 'timing', 'repeat']) {
+    const dialog = nodes[key + '-dialog'];
+    const button = key === 'help' ? 'help-toggle' : key + '-help';
+    const heading = key === 'help' ? 'help-title' : key + '-help-title';
+    assert.ok(html.includes('id="' + heading + '" tabindex="-1" autofocus'));
+    dialog.showModal = () => { dialog.scrollTop = 96; };
+    nodes[button].listeners.click();
+    assert.equal(dialog.scrollTop, 0);
+  }
+});
